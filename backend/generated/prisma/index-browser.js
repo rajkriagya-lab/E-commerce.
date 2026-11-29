@@ -190,7 +190,7 @@ exports.Prisma.NullsOrder = {
 };
 exports.ROLE = exports.$Enums.ROLE = {
   ADMIN: 'ADMIN',
-  VENDOR: 'VENDOR',
+  SELLER: 'SELLER',
   CUSTOMER: 'CUSTOMER'
 };
 

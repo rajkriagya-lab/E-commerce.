@@ -50,7 +50,7 @@ export type ProductVariant = $Result.DefaultSelection<Prisma.$ProductVariantPayl
 export namespace $Enums {
   export const ROLE: {
   ADMIN: 'ADMIN',
-  VENDOR: 'VENDOR',
+  SELLER: 'SELLER',
   CUSTOMER: 'CUSTOMER'
 };
 
