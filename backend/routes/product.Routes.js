@@ -13,8 +13,8 @@ const router = express.Router();
 
 router.get("/", getProducts);
 router.get("/:id", getProductById);
-router.post("/", protect, authorized("VENDOR", "ADMIN"), createProduct);
-router.patch("/:id", protect, authorized("VENDOR", "ADMIN"), updateProduct);
-router.delete("/:id", protect, authorized("VENDOR", "ADMIN"), deleteProduct);
+router.post("/", protect, authorized("SELLER", "ADMIN"), createProduct);
+router.patch("/:id", protect, authorized("SELLER", "ADMIN"), updateProduct);
+router.delete("/:id", protect, authorized("SELLER", "ADMIN"), deleteProduct);
 
 export default router;

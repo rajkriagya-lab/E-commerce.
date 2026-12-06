@@ -177,6 +177,12 @@ const getValidPrice = (value) => {
     return Number.isFinite(price) && price >= 0 ? price : null;
 };
 
+const parseBoolean = (value) => {
+    if (value === true || value === "true") return true;
+    if (value === false || value === "false") return false;
+    return null;
+};
+
 const findCategory = async (categoryId, categorySlug) => {
     if (!categoryId && !categorySlug) return null;
     return prisma.category.findFirst({
@@ -192,6 +198,7 @@ export const createProduct = async (req, res) => {
             description,
             brand,
             price,
+            stock = 0,
             categoryId,
             categorySlug,
             isActive = true,
@@ -199,6 +206,10 @@ export const createProduct = async (req, res) => {
             images = [],
             variants = [],
         } = req.body;
+        const activeValue = parseBoolean(isActive);
+        if (activeValue === null) {
+            return res.status(400).json({ success: false, message: "isActive must be true or false." });
+        }
 
         if (!name?.trim()) {
             return res.status(400).json({
@@ -213,6 +224,11 @@ export const createProduct = async (req, res) => {
                 success: false,
                 message: "A valid product price is required.",
             });
+        }
+
+        const validStock = Number(stock);
+        if (!Number.isInteger(validStock) || validStock < 0) {
+            return res.status(400).json({ success: false, message: "Stock must be a non-negative whole number." });
         }
 
         const category = await findCategory(categoryId, categorySlug);
@@ -252,10 +268,11 @@ export const createProduct = async (req, res) => {
                 description: description?.trim() || null,
                 brand: brand?.trim() || null,
                 price: validPrice,
+                stock: validStock,
                 categoryId: category.id,
                 sellerId: seller.id,
                 status: productStatus,
-                isActive: Boolean(isActive),
+                isActive: activeValue,
                 image: {
                     create: Array.isArray(images)
                         ? images
@@ -349,8 +366,19 @@ export const updateProduct = async (req, res) => {
             }
             data.price = validPrice;
         }
+        if (req.body.stock !== undefined) {
+            const stock = Number(req.body.stock);
+            if (!Number.isInteger(stock) || stock < 0) {
+                return res.status(400).json({ success: false, message: "Stock must be a non-negative whole number." });
+            }
+            data.stock = stock;
+        }
         if (req.body.isActive !== undefined) {
-            data.isActive = Boolean(req.body.isActive);
+            const activeValue = parseBoolean(req.body.isActive);
+            if (activeValue === null) {
+                return res.status(400).json({ success: false, message: "isActive must be true or false." });
+            }
+            data.isActive = activeValue;
         }
         if (
             req.user.role === "ADMIN" &&
@@ -425,7 +453,7 @@ export const deleteProduct = async (req, res) => {
     try {
         const product = await prisma.product.findUnique({
             where: { id: req.params.id },
-            include: { seller: true },
+            include: { seller: true, _count: { select: { orderItems: true } } },
         });
 
         if (!product) {
@@ -445,9 +473,11 @@ export const deleteProduct = async (req, res) => {
             });
         }
 
-        await prisma.product.delete({
-            where: { id: req.params.id },
-        });
+        if (product._count.orderItems > 0) {
+            await prisma.product.update({ where: { id: req.params.id }, data: { isActive: false } });
+        } else {
+            await prisma.product.delete({ where: { id: req.params.id } });
+        }
 
         return res.status(200).json({
             success: true,

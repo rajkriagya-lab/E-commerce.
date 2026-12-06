@@ -1,14 +1,20 @@
-import express from "express"
-import { protect } from "../middleware/auth.middleware"
-import { authorized } from "../middleware/authorized.middleware"
-import { createAddress, deleteAddress, getAddress, setDefaultAddress, updateAddress } from "../controller/adderss.controller";
+import express from "express";
+import { protect } from "../middleware/auth.middleware.js";
+import { authorized } from "../middleware/authorized.middleware.js";
+import {
+  createAddress,
+  deleteAddress,
+  getAddress,
+  setDefaultAddress,
+  updateAddress,
+} from "../controller/adderss.controller.js";
 
-const routes = express.Router();
+const router = express.Router();
+router.use(protect, authorized("CUSTOMER", "SELLER"));
+router.post("/", createAddress);
+router.get("/", getAddress);
+router.patch("/:id", updateAddress);
+router.delete("/:id", deleteAddress);
+router.patch("/:id/default", setDefaultAddress);
 
-routes.post("/create", protect, authorized("CUSTOMER"), createAddress);
-routes.get("/my", protect, authorized("CUSTOMER"), getAddress);
-routes.put("/updated/:id", protect, authorized("CUSTOMER"), updateAddress);
-routes.delete("/delete/:id", protect, authorized("CUSTOMER"), deleteAddress);
-routes.patch("/default", protect, authorized("CUSTOMER"), setDefaultAddress);
-
-export default routes;
+export default router;

@@ -13,32 +13,40 @@ export const createAddress = async (req, res) => {
             isDefault,
         } = req.body;
 
-        if (!fullName || !phone || !street || !city) {
+        if ([fullName, phone, street, city].some((value) => typeof value !== "string" || !value.trim())) {
             return res.status(400).json({
                 success: false,
                 message: "Full name, phone, street and city are required.",
             });
         }
-
-        if (isDefault === true || isDefault === "true") {
-            await prisma.address.updateMany({
-                where: { userId: req.user.id },
-                data: { isDefault: false },
-            });
+        for (const field of ["state", "postalCode", "country"]) {
+            if (req.body[field] !== undefined && typeof req.body[field] !== "string") {
+                return res.status(400).json({ success: false, message: `${field} must be text.` });
+            }
+        }
+        if (country !== undefined && typeof country !== "string") {
+            return res.status(400).json({ success: false, message: "Country must be text." });
+        }
+        if (isDefault !== undefined && ![true, false, "true", "false"].includes(isDefault)) {
+            return res.status(400).json({ success: false, message: "isDefault must be true or false." });
         }
 
-        const address = await prisma.address.create({
-            data: {
-                userId: req.user.id,
-                fullName,
-                phone,
-                street,
-                city,
-                state,
-                postalCode,
-                country: country || "Nepal",
-                isDefault: isDefault === true || isDefault === "true",
-            },
+        const makeDefault = isDefault === true || isDefault === "true" || await prisma.address.count({ where: { userId: req.user.id } }) === 0;
+        const address = await prisma.$transaction(async (tx) => {
+            if (makeDefault) await tx.address.updateMany({ where: { userId: req.user.id }, data: { isDefault: false } });
+            return tx.address.create({
+                data: {
+                    userId: req.user.id,
+                    fullName: fullName.trim(),
+                    phone: phone.trim(),
+                    street: street.trim(),
+                    city: city.trim(),
+                    state: state?.trim() || null,
+                    postalCode: postalCode?.trim() || null,
+                    country: country?.trim() || "Nepal",
+                    isDefault: makeDefault,
+                },
+            });
         });
 
         return res.status(201).json({
@@ -109,25 +117,29 @@ export const updateAddress = async (req, res) => {
             isDefault,
         } = req.body;
 
-        if (isDefault === true || isDefault === "true") {
-            await prisma.address.updateMany({
-                where: { userId: req.user.id },
-                data: { isDefault: false },
-            });
+        for (const field of ["fullName", "phone", "street", "city", "state", "postalCode", "country"]) {
+            if (req.body[field] !== undefined && typeof req.body[field] !== "string") {
+                return res.status(400).json({ success: false, message: `${field} must be text.` });
+            }
+        }
+        if (isDefault !== undefined && ![true, false, "true", "false"].includes(isDefault)) {
+            return res.status(400).json({ success: false, message: "isDefault must be true or false." });
         }
 
-        const updatedAddress = await prisma.address.update({
-            where: { id },
-            data: {
-                fullName,
-                phone,
-                street,
-                city,
-                state,
-                postalCode,
-                country,
-                isDefault: isDefault === true || isDefault === "true",
-            },
+        const data = {};
+        for (const field of ["fullName", "phone", "street", "city", "state", "postalCode", "country"]) {
+            if (req.body[field] !== undefined) data[field] = typeof req.body[field] === "string" ? req.body[field].trim() : req.body[field];
+        }
+        if (isDefault !== undefined) data.isDefault = isDefault === true || isDefault === "true";
+        if (Object.keys(data).length === 0) {
+            return res.status(400).json({ success: false, message: "Provide address fields to update." });
+        }
+        if (["fullName", "phone", "street", "city"].some((field) => data[field] !== undefined && !data[field])) {
+            return res.status(400).json({ success: false, message: "Name, phone, street and city cannot be empty." });
+        }
+        const updatedAddress = await prisma.$transaction(async (tx) => {
+            if (data.isDefault === true) await tx.address.updateMany({ where: { userId: req.user.id }, data: { isDefault: false } });
+            return tx.address.update({ where: { id }, data });
         });
 
         return res.status(200).json({
@@ -166,8 +178,12 @@ export const deleteAddress = async (req, res) => {
             });
         }
 
-        await prisma.address.delete({
-            where: { id },
+        await prisma.$transaction(async (tx) => {
+            const replacement = address.isDefault
+                ? await tx.address.findFirst({ where: { userId: req.user.id, NOT: { id } }, orderBy: { createdAt: "desc" } })
+                : null;
+            await tx.address.delete({ where: { id } });
+            if (replacement) await tx.address.update({ where: { id: replacement.id }, data: { isDefault: true } });
         });
 
         return res.status(200).json({
@@ -205,14 +221,9 @@ export const setDefaultAddress = async (req, res) => {
             });
         }
 
-        await prisma.address.updateMany({
-            where: { userId: req.user.id },
-            data: { isDefault: false },
-        });
-
-        const updatedAddress = await prisma.address.update({
-            where: { id },
-            data: { isDefault: true },
+        const updatedAddress = await prisma.$transaction(async (tx) => {
+            await tx.address.updateMany({ where: { userId: req.user.id }, data: { isDefault: false } });
+            return tx.address.update({ where: { id }, data: { isDefault: true } });
         });
 
         return res.status(200).json({
