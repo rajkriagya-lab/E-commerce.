@@ -74,13 +74,13 @@ export const getMyStore = async (req, res) => {
 export const getStoreBySlug = async (req, res) => {
   try {
     const seller = await prisma.seller.findUnique({
-      where: { storeSlug: req.params.slug },
+      where: { storeSlug: req.params.slug, status: "APPROVED" },
       select: {
         id: true,
         storeName: true,
         storeSlug: true,
         products: {
-          where: { status: "APPROVED", isActive: true },
+          where: { status: "APPROVED", isActive: true, category: { isActive: true } },
           include: { image: { orderBy: { position: "asc" } }, category: true },
           orderBy: { createdAt: "desc" },
         },

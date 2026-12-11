@@ -128,6 +128,7 @@ exports.Prisma.UserScalarFieldEnum = {
   phone: 'phone',
   avatar: 'avatar',
   role: 'role',
+  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -135,24 +136,42 @@ exports.Prisma.UserScalarFieldEnum = {
 exports.Prisma.CategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  slug: 'slug'
+  slug: 'slug',
+  parentId: 'parentId',
+  image: 'image',
+  isActive: 'isActive'
 };
 
 exports.Prisma.SellerScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   storeName: 'storeName',
-  storeSlug: 'storeSlug'
+  storeSlug: 'storeSlug',
+  status: 'status',
+  businessName: 'businessName',
+  businessAddress: 'businessAddress',
+  panNumber: 'panNumber',
+  phone: 'phone',
+  logo: 'logo',
+  description: 'description',
+  rejectionReason: 'rejectionReason',
+  approvedAt: 'approvedAt',
+  documentsVerifiedAt: 'documentsVerifiedAt',
+  documentsVerifiedById: 'documentsVerifiedById'
 };
 
 exports.Prisma.ProductScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  slug: 'slug',
   description: 'description',
   brand: 'brand',
   price: 'price',
+  stock: 'stock',
+  sku: 'sku',
   status: 'status',
   isActive: 'isActive',
+  isFeatured: 'isFeatured',
   categoryId: 'categoryId',
   sellerId: 'sellerId',
   createdAt: 'createdAt',
@@ -174,9 +193,249 @@ exports.Prisma.ProductVariantScalarFieldEnum = {
   productId: 'productId'
 };
 
+exports.Prisma.AddressScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  fullName: 'fullName',
+  phone: 'phone',
+  street: 'street',
+  city: 'city',
+  province: 'province',
+  district: 'district',
+  municipality: 'municipality',
+  wardNumber: 'wardNumber',
+  state: 'state',
+  postalCode: 'postalCode',
+  country: 'country',
+  isDefault: 'isDefault',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CartScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CartItemScalarFieldEnum = {
+  id: 'id',
+  cartId: 'cartId',
+  productId: 'productId',
+  quantity: 'quantity',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OrderScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  status: 'status',
+  paymentStatus: 'paymentStatus',
+  paymentMethod: 'paymentMethod',
+  discountAmount: 'discountAmount',
+  checkoutKey: 'checkoutKey',
+  subtotal: 'subtotal',
+  shippingFee: 'shippingFee',
+  total: 'total',
+  shippingName: 'shippingName',
+  shippingPhone: 'shippingPhone',
+  shippingStreet: 'shippingStreet',
+  shippingCity: 'shippingCity',
+  shippingProvince: 'shippingProvince',
+  shippingDistrict: 'shippingDistrict',
+  shippingMunicipality: 'shippingMunicipality',
+  shippingWardNumber: 'shippingWardNumber',
+  shippingState: 'shippingState',
+  shippingPostal: 'shippingPostal',
+  shippingCountry: 'shippingCountry',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OrderItemScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  sellerOrderId: 'sellerOrderId',
+  productId: 'productId',
+  productName: 'productName',
+  productImage: 'productImage',
+  unitPrice: 'unitPrice',
+  quantity: 'quantity',
+  lineTotal: 'lineTotal'
+};
+
+exports.Prisma.WishlistScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.WishlistItemScalarFieldEnum = {
+  id: 'id',
+  wishlistId: 'wishlistId',
+  productId: 'productId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PaymentScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  provider: 'provider',
+  status: 'status',
+  amount: 'amount',
+  currency: 'currency',
+  providerReference: 'providerReference',
+  verificationData: 'verificationData',
+  paidAt: 'paidAt',
+  refundedAt: 'refundedAt',
+  refundRequestedAt: 'refundRequestedAt',
+  refundReason: 'refundReason',
+  providerRefundReference: 'providerRefundReference',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ReviewScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  productId: 'productId',
+  rating: 'rating',
+  title: 'title',
+  comment: 'comment',
+  isApproved: 'isApproved',
+  verifiedPurchase: 'verifiedPurchase',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CouponScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  maxDiscount: 'maxDiscount',
+  minimumOrder: 'minimumOrder',
+  usageLimit: 'usageLimit',
+  perUserLimit: 'perUserLimit',
+  startsAt: 'startsAt',
+  expiresAt: 'expiresAt',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CouponRedemptionScalarFieldEnum = {
+  id: 'id',
+  couponId: 'couponId',
+  userId: 'userId',
+  orderId: 'orderId',
+  discount: 'discount',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  data: 'data',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SellerPayoutScalarFieldEnum = {
+  id: 'id',
+  sellerId: 'sellerId',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  bankName: 'bankName',
+  accountName: 'accountName',
+  accountNumber: 'accountNumber',
+  reference: 'reference',
+  requestedAt: 'requestedAt',
+  processedAt: 'processedAt',
+  processedById: 'processedById',
+  rejectionReason: 'rejectionReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AuthTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  consumedAt: 'consumedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SellerOrderScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  sellerId: 'sellerId',
+  status: 'status',
+  shippingCarrier: 'shippingCarrier',
+  trackingNumber: 'trackingNumber',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.StockMovementScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  quantity: 'quantity',
+  reason: 'reason',
+  referenceId: 'referenceId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ProductReportScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  productId: 'productId',
+  reason: 'reason',
+  details: 'details',
+  status: 'status',
+  adminNote: 'adminNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OrderReturnRequestScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  userId: 'userId',
+  reason: 'reason',
+  details: 'details',
+  status: 'status',
+  adminNote: 'adminNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ReviewReportScalarFieldEnum = {
+  id: 'id',
+  reviewId: 'reviewId',
+  userId: 'userId',
+  reason: 'reason',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.QueryMode = {
@@ -188,10 +447,29 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
 exports.ROLE = exports.$Enums.ROLE = {
   ADMIN: 'ADMIN',
   SELLER: 'SELLER',
   CUSTOMER: 'CUSTOMER'
+};
+
+exports.USER_STATUS = exports.$Enums.USER_STATUS = {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  DELETED: 'DELETED'
+};
+
+exports.SELLER_STATUS = exports.$Enums.SELLER_STATUS = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  SUSPENDED: 'SUSPENDED'
 };
 
 exports.PRODUCT_STATUS = exports.$Enums.PRODUCT_STATUS = {
@@ -200,13 +478,104 @@ exports.PRODUCT_STATUS = exports.$Enums.PRODUCT_STATUS = {
   REJECTED: 'REJECTED'
 };
 
+exports.ORDER_STATUS = exports.$Enums.ORDER_STATUS = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  PROCESSING: 'PROCESSING',
+  SHIPPED: 'SHIPPED',
+  DELIVERED: 'DELIVERED',
+  CANCELLED: 'CANCELLED',
+  REFUNDED: 'REFUNDED'
+};
+
+exports.PAYMENT_STATUS = exports.$Enums.PAYMENT_STATUS = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  FAILED: 'FAILED',
+  REFUNDED: 'REFUNDED'
+};
+
+exports.PAYMENT_PROVIDER = exports.$Enums.PAYMENT_PROVIDER = {
+  COD: 'COD',
+  ESEWA: 'ESEWA',
+  KHALTI: 'KHALTI'
+};
+
+exports.PAYMENT_RECORD_STATUS = exports.$Enums.PAYMENT_RECORD_STATUS = {
+  PENDING: 'PENDING',
+  SUCCEEDED: 'SUCCEEDED',
+  FAILED: 'FAILED',
+  REFUND_REQUESTED: 'REFUND_REQUESTED',
+  REFUND_REJECTED: 'REFUND_REJECTED',
+  REFUNDED: 'REFUNDED'
+};
+
+exports.COUPON_DISCOUNT_TYPE = exports.$Enums.COUPON_DISCOUNT_TYPE = {
+  PERCENTAGE: 'PERCENTAGE',
+  FIXED: 'FIXED'
+};
+
+exports.PAYOUT_STATUS = exports.$Enums.PAYOUT_STATUS = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED'
+};
+
+exports.AUTH_TOKEN_TYPE = exports.$Enums.AUTH_TOKEN_TYPE = {
+  EMAIL_VERIFICATION: 'EMAIL_VERIFICATION',
+  PASSWORD_RESET: 'PASSWORD_RESET'
+};
+
+exports.SELLER_ORDER_STATUS = exports.$Enums.SELLER_ORDER_STATUS = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  PROCESSING: 'PROCESSING',
+  SHIPPED: 'SHIPPED',
+  DELIVERED: 'DELIVERED',
+  CANCELLED: 'CANCELLED'
+};
+
+exports.MODERATION_STATUS = exports.$Enums.MODERATION_STATUS = {
+  PENDING: 'PENDING',
+  RESOLVED: 'RESOLVED',
+  DISMISSED: 'DISMISSED'
+};
+
+exports.RETURN_STATUS = exports.$Enums.RETURN_STATUS = {
+  REQUESTED: 'REQUESTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  COMPLETED: 'COMPLETED'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Category: 'Category',
   Seller: 'Seller',
   Product: 'Product',
   ProductImage: 'ProductImage',
-  ProductVariant: 'ProductVariant'
+  ProductVariant: 'ProductVariant',
+  Address: 'Address',
+  Cart: 'Cart',
+  CartItem: 'CartItem',
+  Order: 'Order',
+  OrderItem: 'OrderItem',
+  Wishlist: 'Wishlist',
+  WishlistItem: 'WishlistItem',
+  Payment: 'Payment',
+  Review: 'Review',
+  Coupon: 'Coupon',
+  CouponRedemption: 'CouponRedemption',
+  Notification: 'Notification',
+  SellerPayout: 'SellerPayout',
+  AuthToken: 'AuthToken',
+  SellerOrder: 'SellerOrder',
+  StockMovement: 'StockMovement',
+  ProductReport: 'ProductReport',
+  OrderReturnRequest: 'OrderReturnRequest',
+  ReviewReport: 'ReviewReport'
 };
 
 /**

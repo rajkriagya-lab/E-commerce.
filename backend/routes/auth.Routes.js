@@ -7,6 +7,10 @@ import {
     logoutUser,
     registerUser,
     refreshSession,
+    forgotPassword,
+    resetPassword,
+    verifyEmail,
+    resendEmailVerification,
 } from "../controller/auth.controller.js";
 
 const router = express.Router();
@@ -15,6 +19,10 @@ const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHea
 router.post("/register", authLimiter, registerUser);
 router.post("/login", authLimiter, loginUser);
 router.post("/logout", logoutUser);
+router.post("/forgot-password", authLimiter, forgotPassword);
+router.post("/reset-password", authLimiter, resetPassword);
+router.post("/verify-email", verifyEmail);
+router.post("/verify-email/resend", protect, authLimiter, resendEmailVerification);
 router.get("/me", protect, getMe);
 router.post("/refresh", authLimiter, protect, refreshSession);
 

@@ -25,7 +25,7 @@ export const protect = async (req, res, next) => {
             },
         });
 
-        if (!user) {
+        if (!user || user.deletedAt || user.status !== "ACTIVE") {
             return res.status(401).json({
                 success: false,
                 message: "User not found",

@@ -1,4 +1,5 @@
 import prisma from "../db.js";
+import { randomUUID } from "node:crypto";
 
 const productRelations = {
     category: true,
@@ -41,11 +42,13 @@ export const getProducts = async (req, res, next) => {
         const where = {
             status: "APPROVED",
             isActive: true,
+            seller: { is: { status: "APPROVED" } },
         };
 
         if (category) {
             where.category = {
                 slug: category,
+                isActive: true,
             };
         }
 
@@ -145,6 +148,7 @@ export const getProductById = async (req, res) => {
         const product = await prisma.product.findFirst({
             where: {
                 id: req.params.id,
+                category: { isActive: true },
                 status: "APPROVED",
                 isActive: true,
             },
@@ -172,6 +176,7 @@ export const getProductById = async (req, res) => {
     }
 };
 
+const createUniqueProductSlug = (name) => `${name.normalize("NFKD").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "product"}-${randomUUID().slice(0, 8)}`;
 const getValidPrice = (value) => {
     const price = Number(value);
     return Number.isFinite(price) && price >= 0 ? price : null;
@@ -186,7 +191,7 @@ const parseBoolean = (value) => {
 const findCategory = async (categoryId, categorySlug) => {
     if (!categoryId && !categorySlug) return null;
     return prisma.category.findFirst({
-        where: categoryId ? { id: categoryId } : { slug: categorySlug },
+        where: categoryId ? { id: categoryId, isActive: true } : { slug: categorySlug, isActive: true },
         select: { id: true },
     });
 };
@@ -211,13 +216,15 @@ export const createProduct = async (req, res) => {
             return res.status(400).json({ success: false, message: "isActive must be true or false." });
         }
 
-        if (!name?.trim()) {
+        if (typeof name !== "string" || !name.trim()) {
             return res.status(400).json({
                 success: false,
                 message: "Product name is required.",
             });
         }
 
+        if ((description !== undefined && description !== null && typeof description !== "string") || (brand !== undefined && brand !== null && typeof brand !== "string")) return res.status(400).json({ success: false, message: "Description and brand must be text." });
+        if (!Array.isArray(images) || !Array.isArray(variants)) return res.status(400).json({ success: false, message: "Images and variants must be arrays." });
         const validPrice = getValidPrice(price);
         if (validPrice === null) {
             return res.status(400).json({
@@ -265,6 +272,7 @@ export const createProduct = async (req, res) => {
         const product = await prisma.product.create({
             data: {
                 name: name.trim(),
+                slug: createUniqueProductSlug(name),
                 description: description?.trim() || null,
                 brand: brand?.trim() || null,
                 price: validPrice,
@@ -340,15 +348,17 @@ export const updateProduct = async (req, res) => {
             });
         }
 
+        if ((req.body.name !== undefined && typeof req.body.name !== "string") || (req.body.description !== undefined && req.body.description !== null && typeof req.body.description !== "string") || (req.body.brand !== undefined && req.body.brand !== null && typeof req.body.brand !== "string")) return res.status(400).json({ success: false, message: "Name, description, and brand must be text." });
         const data = {};
         if (req.body.name !== undefined) {
-            if (!req.body.name.trim()) {
+            if (typeof req.body.name !== "string" || !req.body.name.trim()) {
                 return res.status(400).json({
                     success: false,
                     message: "Product name cannot be empty.",
                 });
             }
             data.name = req.body.name.trim();
+            data.slug = createUniqueProductSlug(data.name);
         }
         if (req.body.description !== undefined) {
             data.description = req.body.description?.trim() || null;
@@ -490,4 +500,57 @@ export const deleteProduct = async (req, res) => {
             message: "Unable to delete the product.",
         });
     }
+};
+
+export const getProductBySlug = async (req, res) => {
+  try {
+    const product = await prisma.product.findFirst({ where: { slug: req.params.slug, status: "APPROVED", isActive: true, seller: { is: { status: "APPROVED" } }, category: { isActive: true } }, include: productRelations });
+    if (!product) return res.status(404).json({ success: false, message: "Product not found." });
+    return res.json({ success: true, data: product });
+  } catch (error) { console.error("Get product by slug failed:", error); return res.status(500).json({ success: false, message: "Unable to load the product." }); }
+};
+
+export const getFeaturedProducts = async (req, res) => {
+  try {
+    const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 12));
+    const products = await prisma.product.findMany({ where: { isFeatured: true, isActive: true, status: "APPROVED", seller: { is: { status: "APPROVED" } }, category: { isActive: true } }, include: productRelations, orderBy: { updatedAt: "desc" }, take: limit });
+    return res.json({ success: true, products });
+  } catch (error) { console.error("Get featured products failed:", error); return res.status(500).json({ success: false, message: "Unable to load featured products." }); }
+};
+
+export const getNewArrivals = async (req, res) => {
+  try {
+    const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 12));
+    const products = await prisma.product.findMany({ where: { isActive: true, status: "APPROVED", seller: { is: { status: "APPROVED" } }, category: { isActive: true } }, include: productRelations, orderBy: { createdAt: "desc" }, take: limit });
+    return res.json({ success: true, products });
+  } catch (error) { console.error("Get new arrivals failed:", error); return res.status(500).json({ success: false, message: "Unable to load new arrivals." }); }
+};
+
+export const getTrendingProducts = async (req, res) => {
+  try {
+    const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 12));
+    const ranked = await prisma.orderItem.groupBy({ by: ["productId"], where: { order: { status: "DELIVERED" } }, _sum: { quantity: true }, orderBy: { _sum: { quantity: "desc" } }, take: limit });
+    if (!ranked.length) return res.json({ success: true, products: [] });
+    const found = await prisma.product.findMany({ where: { id: { in: ranked.map((row) => row.productId) }, isActive: true, status: "APPROVED", seller: { is: { status: "APPROVED" } }, category: { isActive: true } }, include: productRelations });
+    const byId = new Map(found.map((product) => [product.id, product]));
+    return res.json({ success: true, products: ranked.map(({ productId }) => byId.get(productId)).filter(Boolean) });
+  } catch (error) { console.error("Get trending products failed:", error); return res.status(500).json({ success: false, message: "Unable to load trending products." }); }
+};
+
+export const getRelatedProducts = async (req, res) => {
+  try {
+    const current = await prisma.product.findFirst({ where: { id: req.params.id, status: "APPROVED", isActive: true, seller: { is: { status: "APPROVED" } }, category: { isActive: true } }, select: { id: true, categoryId: true } });
+    if (!current) return res.status(404).json({ success: false, message: "Product not found." });
+    const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit, 10) || 8));
+    const products = await prisma.product.findMany({ where: { id: { not: current.id }, categoryId: current.categoryId, status: "APPROVED", isActive: true, seller: { is: { status: "APPROVED" } } }, include: productRelations, orderBy: { createdAt: "desc" }, take: limit });
+    return res.json({ success: true, products });
+  } catch (error) { console.error("Get related products failed:", error); return res.status(500).json({ success: false, message: "Unable to load related products." }); }
+};
+
+export const getProductAvailability = async (req, res) => {
+  try {
+    const product = await prisma.product.findFirst({ where: { id: req.params.id, status: "APPROVED", isActive: true, seller: { is: { status: "APPROVED" } }, category: { isActive: true } }, select: { id: true, stock: true } });
+    if (!product) return res.status(404).json({ success: false, message: "Product not found." });
+    return res.json({ success: true, available: product.stock > 0, stock: product.stock });
+  } catch (error) { console.error("Check product availability failed:", error); return res.status(500).json({ success: false, message: "Unable to check availability." }); }
 };

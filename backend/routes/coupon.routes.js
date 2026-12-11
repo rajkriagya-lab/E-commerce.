@@ -1,0 +1,13 @@
+import express from "express";
+import { protect } from "../middleware/auth.middleware.js";
+import { authorized } from "../middleware/authorized.middleware.js";
+import { createCoupon, deleteCoupon, getCouponStats, listCoupons, updateCoupon, validateCoupon } from "../controller/coupon.controller.js";
+const router = express.Router();
+router.post("/validate", protect, authorized("CUSTOMER", "SELLER"), validateCoupon);
+router.use(protect, authorized("ADMIN"));
+router.get("/", listCoupons);
+router.post("/", createCoupon);
+router.get("/:id/stats", getCouponStats);
+router.patch("/:id", updateCoupon);
+router.delete("/:id", deleteCoupon);
+export default router;

@@ -7,6 +7,10 @@ export const createAddress = async (req, res) => {
             phone,
             street,
             city,
+            province,
+            district,
+            municipality,
+            wardNumber,
             state,
             postalCode,
             country,
@@ -19,7 +23,7 @@ export const createAddress = async (req, res) => {
                 message: "Full name, phone, street and city are required.",
             });
         }
-        for (const field of ["state", "postalCode", "country"]) {
+        for (const field of ["state", "province", "district", "municipality", "postalCode", "country"]) {
             if (req.body[field] !== undefined && typeof req.body[field] !== "string") {
                 return res.status(400).json({ success: false, message: `${field} must be text.` });
             }
@@ -27,6 +31,7 @@ export const createAddress = async (req, res) => {
         if (country !== undefined && typeof country !== "string") {
             return res.status(400).json({ success: false, message: "Country must be text." });
         }
+        if (req.body.wardNumber !== undefined && req.body.wardNumber !== null && req.body.wardNumber !== "" && (!Number.isInteger(Number(req.body.wardNumber)) || Number(req.body.wardNumber) < 1 || Number(req.body.wardNumber) > 35)) return res.status(400).json({ success: false, message: "Ward number must be a whole number from 1 to 35." });
         if (isDefault !== undefined && ![true, false, "true", "false"].includes(isDefault)) {
             return res.status(400).json({ success: false, message: "isDefault must be true or false." });
         }
@@ -41,6 +46,10 @@ export const createAddress = async (req, res) => {
                     phone: phone.trim(),
                     street: street.trim(),
                     city: city.trim(),
+                    province: province?.trim() || null,
+                    district: district?.trim() || null,
+                    municipality: municipality?.trim() || null,
+                    wardNumber: wardNumber === undefined || wardNumber === null || wardNumber === "" ? null : Number(wardNumber),
                     state: state?.trim() || null,
                     postalCode: postalCode?.trim() || null,
                     country: country?.trim() || "Nepal",
@@ -111,25 +120,31 @@ export const updateAddress = async (req, res) => {
             phone,
             street,
             city,
+            province,
+            district,
+            municipality,
+            wardNumber,
             state,
             postalCode,
             country,
             isDefault,
         } = req.body;
 
-        for (const field of ["fullName", "phone", "street", "city", "state", "postalCode", "country"]) {
+        for (const field of ["fullName", "phone", "street", "city", "province", "district", "municipality", "state", "postalCode", "country"]) {
             if (req.body[field] !== undefined && typeof req.body[field] !== "string") {
                 return res.status(400).json({ success: false, message: `${field} must be text.` });
             }
         }
+        if (req.body.wardNumber !== undefined && req.body.wardNumber !== null && req.body.wardNumber !== "" && (!Number.isInteger(Number(req.body.wardNumber)) || Number(req.body.wardNumber) < 1 || Number(req.body.wardNumber) > 35)) return res.status(400).json({ success: false, message: "Ward number must be a whole number from 1 to 35." });
         if (isDefault !== undefined && ![true, false, "true", "false"].includes(isDefault)) {
             return res.status(400).json({ success: false, message: "isDefault must be true or false." });
         }
 
         const data = {};
-        for (const field of ["fullName", "phone", "street", "city", "state", "postalCode", "country"]) {
+        for (const field of ["fullName", "phone", "street", "city", "province", "district", "municipality", "state", "postalCode", "country"]) {
             if (req.body[field] !== undefined) data[field] = typeof req.body[field] === "string" ? req.body[field].trim() : req.body[field];
         }
+        if (req.body.wardNumber !== undefined) data.wardNumber = req.body.wardNumber === null || req.body.wardNumber === "" ? null : Number(req.body.wardNumber);
         if (isDefault !== undefined) data.isDefault = isDefault === true || isDefault === "true";
         if (Object.keys(data).length === 0) {
             return res.status(400).json({ success: false, message: "Provide address fields to update." });

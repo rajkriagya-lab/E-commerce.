@@ -11,8 +11,15 @@ import categoryRoutes from "./routes/category.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import AddressRoutes from "./routes/address.routes.js"
 import cartRoutes from "./routes/cart.routes.js";
+import wishlistRoutes from "./routes/wishlist.routes.js";
 import orderRoutes from "./routes/order.routes.js";
+import paymentRoutes from "./routes/payment.routes.js";
+import reviewRoutes from "./routes/review.routes.js";
+import couponRoutes from "./routes/coupon.routes.js";
+import notificationRoutes from "./routes/notification.routes.js";
+import uploadRoutes from "./routes/upload.routes.js";
 import sellerRoutes from "./routes/seller.routes.js";
+import adminRoutes from "./routes/admin.routes.js";
 import connectCloudinary from "./config/cloudinary.js";
 
 dotenv.config();
@@ -47,8 +54,15 @@ app.use("/api/categories", categoryRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/address", AddressRoutes)
 app.use("/api/cart", cartRoutes);
+app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/payments", paymentRoutes);
+app.use("/api/reviews", reviewRoutes);
+app.use("/api/coupons", couponRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/uploads", uploadRoutes);
 app.use("/api/sellers", sellerRoutes);
+app.use("/api/admin", adminRoutes);
 
 // HEALTH CHECK
 app.get("/", (req, res) => {

@@ -1,6 +1,8 @@
 import { prisma } from "../db.js";
 import { cloudinary } from "../config/cloudinary.js";
 import multer from "multer";
+import bcrypt from "bcryptjs";
+import { randomBytes } from "node:crypto";
 
 const profileSelect = {
   id: true,
@@ -231,4 +233,65 @@ export const handleAvatarUploadError = (error, _req, res, next) => {
         errors: { avatar: error.message },
       });
   return next();
+};
+
+export const getAccountInformation = async (req, res) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: req.user.id },
+      select: { ...profileSelect, emailVerified: true, updatedAt: true, _count: { select: { orders: true, addresses: true } } },
+    });
+    if (!user) return res.status(404).json({ success: false, message: "User not found." });
+    return res.json({ success: true, account: user });
+  } catch (error) {
+    console.error("Get account information failed:", error);
+    return res.status(500).json({ success: false, message: "Unable to load account information." });
+  }
+};
+
+export const changePassword = async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    if (typeof currentPassword !== "string" || typeof newPassword !== "string" || Buffer.byteLength(newPassword, "utf8") < 8 || Buffer.byteLength(newPassword, "utf8") > 72) {
+      return res.status(400).json({ success: false, message: "Provide your current password and a new password between 8 and 72 bytes." });
+    }
+    const valid = await bcrypt.compare(currentPassword, req.user.password);
+    if (!valid) return res.status(401).json({ success: false, message: "Current password is incorrect." });
+    const password = await bcrypt.hash(newPassword, 12);
+    await prisma.$transaction([
+      prisma.user.update({ where: { id: req.user.id }, data: { password } }),
+      prisma.authToken.updateMany({ where: { userId: req.user.id, type: "PASSWORD_RESET", consumedAt: null }, data: { consumedAt: new Date() } }),
+    ]);
+    return res.json({ success: true, message: "Password changed successfully." });
+  } catch (error) {
+    console.error("Change password failed:", error);
+    return res.status(500).json({ success: false, message: "Unable to change your password." });
+  }
+};
+
+export const deleteMyAccount = async (req, res) => {
+  try {
+    const { password } = req.body;
+    if (typeof password !== "string" || !(await bcrypt.compare(password, req.user.password))) {
+      return res.status(401).json({ success: false, message: "A valid password is required to close this account." });
+    }
+    const replacementEmail = `closed-${req.user.id}@account.invalid`;
+    await prisma.$transaction(async (tx) => {
+      await tx.authToken.deleteMany({ where: { userId: req.user.id } });
+      await tx.address.deleteMany({ where: { userId: req.user.id } });
+      const seller = await tx.seller.findUnique({ where: { userId: req.user.id }, select: { id: true } });
+      if (seller) {
+        await tx.seller.update({ where: { id: seller.id }, data: { status: "SUSPENDED" } });
+        await tx.product.updateMany({ where: { sellerId: seller.id }, data: { isActive: false } });
+      }
+      const cart = await tx.cart.findUnique({ where: { userId: req.user.id }, select: { id: true } });
+      if (cart) await tx.cartItem.deleteMany({ where: { cartId: cart.id } });
+      await tx.user.update({ where: { id: req.user.id }, data: { email: replacementEmail, name: "Closed account", phone: null, avatar: null, password: await bcrypt.hash(randomBytes(32).toString("hex"), 12), emailVerified: false, status: "DELETED", deletedAt: new Date() } });
+    });
+    res.clearCookie("token", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/" });
+    return res.json({ success: true, message: "Account closed. Order records were retained for transaction history." });
+  } catch (error) {
+    console.error("Close account failed:", error);
+    return res.status(500).json({ success: false, message: "Unable to close your account." });
+  }
 };

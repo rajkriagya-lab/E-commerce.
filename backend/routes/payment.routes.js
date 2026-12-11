@@ -1,0 +1,13 @@
+import express from "express";
+import { protect } from "../middleware/auth.middleware.js";
+import { authorized } from "../middleware/authorized.middleware.js";
+import { getPaymentHistory, getPaymentStatus, initiatePayment, paymentProviderCallback, requestRefund, verifyPayment } from "../controller/payment.controller.js";
+const router = express.Router();
+router.get("/callback", paymentProviderCallback);
+router.use(protect, authorized("CUSTOMER", "SELLER", "ADMIN"));
+router.get("/history", getPaymentHistory);
+router.get("/orders/:orderId", getPaymentStatus);
+router.post("/orders/:orderId/initiate", initiatePayment);
+router.post("/orders/:orderId/verify", verifyPayment);
+router.post("/orders/:orderId/refund", authorized("CUSTOMER", "SELLER"), requestRefund);
+export default router;

@@ -1,4 +1,5 @@
 import prisma from "../db.js";
+import { calculateShippingFee } from "../services/shipping.service.js";
 
 const cartInclude = {
   items: {
@@ -27,14 +28,10 @@ const shapeCart = (cart) => {
     const price = Number(item.product.price);
     return { ...item, unitPrice: price, lineTotal: price * item.quantity };
   });
-  return {
-    ...cart,
-    items,
-    itemCount: items.reduce((total, item) => total + item.quantity, 0),
-    subtotal: items.reduce((total, item) => total + item.lineTotal, 0),
-  };
+  const subtotal = items.reduce((total, item) => total + item.lineTotal, 0);
+  const shippingFee = calculateShippingFee(subtotal);
+  return { ...cart, items, itemCount: items.reduce((total, item) => total + item.quantity, 0), subtotal, shippingFee, discount: 0, total: subtotal + shippingFee };
 };
-
 export const getCart = async (req, res) => {
   try {
     const cart = await getOrCreateCart(req.user.id);
@@ -66,7 +63,7 @@ export const addToCart = async (req, res) => {
     }
 
     const product = await prisma.product.findFirst({
-      where: { id: productId, status: "APPROVED", isActive: true },
+      where: { id: productId, status: "APPROVED", isActive: true, seller: { is: { status: "APPROVED" } }, category: { isActive: true } },
       select: { id: true, stock: true },
     });
     if (!product)
@@ -126,14 +123,14 @@ export const updateCartItem = async (req, res) => {
     const item = await prisma.cartItem.findFirst({
       where: { id: req.params.itemId, cart: { userId: req.user.id } },
       include: {
-        product: { select: { stock: true, status: true, isActive: true } },
+        product: { select: { stock: true, status: true, isActive: true, seller: { select: { status: true } }, category: { select: { isActive: true } } } },
       },
     });
     if (!item)
       return res
         .status(404)
         .json({ success: false, message: "Cart item not found." });
-    if (item.product.status !== "APPROVED" || !item.product.isActive) {
+    if (item.product.status !== "APPROVED" || !item.product.isActive || item.product.seller.status !== "APPROVED" || !item.product.category.isActive) {
       return res
         .status(409)
         .json({ success: false, message: "This product is unavailable." });
