@@ -67,7 +67,6 @@ function MainHeader({ onMenuClick }) {
     <div className="border-b border-gray-100 bg-white">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-4 md:px-6">
 
-        {/* Mobile Menu Button */}
         <button
           onClick={onMenuClick}
           className="rounded-lg p-2 text-gray-700 hover:bg-gray-100 lg:hidden"
@@ -76,7 +75,6 @@ function MainHeader({ onMenuClick }) {
           <Menu size={23} />
         </button>
 
-        {/* Logo */}
         <Link to="/" className="shrink-0">
           <span className="text-2xl font-extrabold tracking-tight text-gray-950">
             Nexa<span className="text-orange-500">.</span>
@@ -86,7 +84,6 @@ function MainHeader({ onMenuClick }) {
           </span>
         </Link>
 
-        {/* Search Bar */}
         <form
           onSubmit={handleSearch}
           className="mx-auto hidden max-w-2xl flex-1 md:flex"
@@ -111,7 +108,6 @@ function MainHeader({ onMenuClick }) {
           </div>
         </form>
 
-        {/* Header Actions */}
         <div className="ml-auto flex items-center gap-2 sm:gap-4">
 
           <Link
@@ -146,7 +142,6 @@ function MainHeader({ onMenuClick }) {
         </div>
       </div>
 
-      {/* Mobile Search */}
       <form onSubmit={handleSearch} className="px-4 pb-4 md:hidden">
         <div className="flex items-center rounded-lg border border-gray-200 bg-gray-50 px-3">
           <Search size={18} className="text-gray-400" />
