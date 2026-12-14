@@ -3777,6 +3777,8 @@ export namespace Prisma {
     avatar: string | null
     role: $Enums.ROLE | null
     status: $Enums.USER_STATUS | null
+    emailVerified: boolean | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3790,6 +3792,8 @@ export namespace Prisma {
     avatar: string | null
     role: $Enums.ROLE | null
     status: $Enums.USER_STATUS | null
+    emailVerified: boolean | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3803,6 +3807,8 @@ export namespace Prisma {
     avatar: number
     role: number
     status: number
+    emailVerified: number
+    deletedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -3818,6 +3824,8 @@ export namespace Prisma {
     avatar?: true
     role?: true
     status?: true
+    emailVerified?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3831,6 +3839,8 @@ export namespace Prisma {
     avatar?: true
     role?: true
     status?: true
+    emailVerified?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3844,6 +3854,8 @@ export namespace Prisma {
     avatar?: true
     role?: true
     status?: true
+    emailVerified?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -3930,6 +3942,8 @@ export namespace Prisma {
     avatar: string | null
     role: $Enums.ROLE
     status: $Enums.USER_STATUS
+    emailVerified: boolean
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: UserCountAggregateOutputType | null
@@ -3960,6 +3974,8 @@ export namespace Prisma {
     avatar?: boolean
     role?: boolean
     status?: boolean
+    emailVerified?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     seller?: boolean | User$sellerArgs<ExtArgs>
@@ -3986,6 +4002,8 @@ export namespace Prisma {
     avatar?: boolean
     role?: boolean
     status?: boolean
+    emailVerified?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -3999,6 +4017,8 @@ export namespace Prisma {
     avatar?: boolean
     role?: boolean
     status?: boolean
+    emailVerified?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -4012,11 +4032,13 @@ export namespace Prisma {
     avatar?: boolean
     role?: boolean
     status?: boolean
+    emailVerified?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "phone" | "avatar" | "role" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "phone" | "avatar" | "role" | "status" | "emailVerified" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     seller?: boolean | User$sellerArgs<ExtArgs>
     addresses?: boolean | User$addressesArgs<ExtArgs>
@@ -4060,6 +4082,8 @@ export namespace Prisma {
       avatar: string | null
       role: $Enums.ROLE
       status: $Enums.USER_STATUS
+      emailVerified: boolean
+      deletedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["user"]>
@@ -4505,6 +4529,8 @@ export namespace Prisma {
     readonly avatar: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'ROLE'>
     readonly status: FieldRef<"User", 'USER_STATUS'>
+    readonly emailVerified: FieldRef<"User", 'Boolean'>
+    readonly deletedAt: FieldRef<"User", 'DateTime'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
   }
@@ -33306,6 +33332,8 @@ export namespace Prisma {
     avatar: 'avatar',
     role: 'role',
     status: 'status',
+    emailVerified: 'emailVerified',
+    deletedAt: 'deletedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -33769,6 +33797,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -33779,13 +33814,6 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -34028,6 +34056,8 @@ export namespace Prisma {
     avatar?: StringNullableFilter<"User"> | string | null
     role?: EnumROLEFilter<"User"> | $Enums.ROLE
     status?: EnumUSER_STATUSFilter<"User"> | $Enums.USER_STATUS
+    emailVerified?: BoolFilter<"User"> | boolean
+    deletedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     seller?: XOR<SellerNullableScalarRelationFilter, SellerWhereInput> | null
@@ -34053,6 +34083,8 @@ export namespace Prisma {
     avatar?: SortOrderInput | SortOrder
     role?: SortOrder
     status?: SortOrder
+    emailVerified?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     seller?: SellerOrderByWithRelationInput
@@ -34081,6 +34113,8 @@ export namespace Prisma {
     avatar?: StringNullableFilter<"User"> | string | null
     role?: EnumROLEFilter<"User"> | $Enums.ROLE
     status?: EnumUSER_STATUSFilter<"User"> | $Enums.USER_STATUS
+    emailVerified?: BoolFilter<"User"> | boolean
+    deletedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     seller?: XOR<SellerNullableScalarRelationFilter, SellerWhereInput> | null
@@ -34106,6 +34140,8 @@ export namespace Prisma {
     avatar?: SortOrderInput | SortOrder
     role?: SortOrder
     status?: SortOrder
+    emailVerified?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
@@ -34125,6 +34161,8 @@ export namespace Prisma {
     avatar?: StringNullableWithAggregatesFilter<"User"> | string | null
     role?: EnumROLEWithAggregatesFilter<"User"> | $Enums.ROLE
     status?: EnumUSER_STATUSWithAggregatesFilter<"User"> | $Enums.USER_STATUS
+    emailVerified?: BoolWithAggregatesFilter<"User"> | boolean
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
@@ -36106,6 +36144,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -36131,6 +36171,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -36156,6 +36198,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -36181,6 +36225,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput
@@ -36206,6 +36252,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -36219,6 +36267,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -36232,6 +36282,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -38402,6 +38454,22 @@ export namespace Prisma {
     not?: NestedEnumUSER_STATUSFilter<$PrismaModel> | $Enums.USER_STATUS
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -38532,6 +38600,8 @@ export namespace Prisma {
     avatar?: SortOrder
     role?: SortOrder
     status?: SortOrder
+    emailVerified?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -38545,6 +38615,8 @@ export namespace Prisma {
     avatar?: SortOrder
     role?: SortOrder
     status?: SortOrder
+    emailVerified?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -38558,6 +38630,8 @@ export namespace Prisma {
     avatar?: SortOrder
     role?: SortOrder
     status?: SortOrder
+    emailVerified?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -38618,6 +38692,28 @@ export namespace Prisma {
     _max?: NestedEnumUSER_STATUSFilter<$PrismaModel>
   }
 
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -38630,11 +38726,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type ProductListRelationFilter = {
@@ -38689,30 +38780,11 @@ export namespace Prisma {
     isActive?: SortOrder
   }
 
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
   export type EnumSELLER_STATUSFilter<$PrismaModel = never> = {
     equals?: $Enums.SELLER_STATUS | EnumSELLER_STATUSFieldRefInput<$PrismaModel>
     in?: $Enums.SELLER_STATUS[] | ListEnumSELLER_STATUSFieldRefInput<$PrismaModel>
     notIn?: $Enums.SELLER_STATUS[] | ListEnumSELLER_STATUSFieldRefInput<$PrismaModel>
     not?: NestedEnumSELLER_STATUSFilter<$PrismaModel> | $Enums.SELLER_STATUS
-  }
-
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type UserScalarRelationFilter = {
@@ -38802,20 +38874,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumSELLER_STATUSFilter<$PrismaModel>
     _max?: NestedEnumSELLER_STATUSFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type DecimalFilter<$PrismaModel = never> = {
@@ -40411,6 +40469,14 @@ export namespace Prisma {
     set?: $Enums.USER_STATUS
   }
 
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
   }
@@ -40761,10 +40827,6 @@ export namespace Prisma {
     connect?: CategoryWhereUniqueInput | CategoryWhereUniqueInput[]
   }
 
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
-  }
-
   export type ProductUpdateManyWithoutCategoryNestedInput = {
     create?: XOR<ProductCreateWithoutCategoryInput, ProductUncheckedCreateWithoutCategoryInput> | ProductCreateWithoutCategoryInput[] | ProductUncheckedCreateWithoutCategoryInput[]
     connectOrCreate?: ProductCreateOrConnectWithoutCategoryInput | ProductCreateOrConnectWithoutCategoryInput[]
@@ -40881,10 +40943,6 @@ export namespace Prisma {
 
   export type EnumSELLER_STATUSFieldUpdateOperationsInput = {
     set?: $Enums.SELLER_STATUS
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type UserUpdateOneRequiredWithoutSellerNestedInput = {
@@ -42287,6 +42345,22 @@ export namespace Prisma {
     not?: NestedEnumUSER_STATUSFilter<$PrismaModel> | $Enums.USER_STATUS
   }
 
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -42374,59 +42448,12 @@ export namespace Prisma {
     _max?: NestedEnumUSER_STATUSFilter<$PrismaModel>
   }
 
-  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type NestedEnumSELLER_STATUSFilter<$PrismaModel = never> = {
-    equals?: $Enums.SELLER_STATUS | EnumSELLER_STATUSFieldRefInput<$PrismaModel>
-    in?: $Enums.SELLER_STATUS[] | ListEnumSELLER_STATUSFieldRefInput<$PrismaModel>
-    notIn?: $Enums.SELLER_STATUS[] | ListEnumSELLER_STATUSFieldRefInput<$PrismaModel>
-    not?: NestedEnumSELLER_STATUSFilter<$PrismaModel> | $Enums.SELLER_STATUS
-  }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedEnumSELLER_STATUSWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.SELLER_STATUS | EnumSELLER_STATUSFieldRefInput<$PrismaModel>
-    in?: $Enums.SELLER_STATUS[] | ListEnumSELLER_STATUSFieldRefInput<$PrismaModel>
-    notIn?: $Enums.SELLER_STATUS[] | ListEnumSELLER_STATUSFieldRefInput<$PrismaModel>
-    not?: NestedEnumSELLER_STATUSWithAggregatesFilter<$PrismaModel> | $Enums.SELLER_STATUS
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumSELLER_STATUSFilter<$PrismaModel>
-    _max?: NestedEnumSELLER_STATUSFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -42441,6 +42468,37 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSELLER_STATUSFilter<$PrismaModel = never> = {
+    equals?: $Enums.SELLER_STATUS | EnumSELLER_STATUSFieldRefInput<$PrismaModel>
+    in?: $Enums.SELLER_STATUS[] | ListEnumSELLER_STATUSFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SELLER_STATUS[] | ListEnumSELLER_STATUSFieldRefInput<$PrismaModel>
+    not?: NestedEnumSELLER_STATUSFilter<$PrismaModel> | $Enums.SELLER_STATUS
+  }
+
+  export type NestedEnumSELLER_STATUSWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SELLER_STATUS | EnumSELLER_STATUSFieldRefInput<$PrismaModel>
+    in?: $Enums.SELLER_STATUS[] | ListEnumSELLER_STATUSFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SELLER_STATUS[] | ListEnumSELLER_STATUSFieldRefInput<$PrismaModel>
+    not?: NestedEnumSELLER_STATUSWithAggregatesFilter<$PrismaModel> | $Enums.SELLER_STATUS
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSELLER_STATUSFilter<$PrismaModel>
+    _max?: NestedEnumSELLER_STATUSFilter<$PrismaModel>
   }
 
   export type NestedDecimalFilter<$PrismaModel = never> = {
@@ -43783,6 +43841,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     addresses?: AddressCreateNestedManyWithoutUserInput
@@ -43807,6 +43867,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
@@ -43983,6 +44045,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     addresses?: AddressUpdateManyWithoutUserNestedInput
@@ -44007,6 +44071,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
@@ -44916,6 +44982,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -44940,6 +45008,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -44980,6 +45050,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -45004,6 +45076,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput
@@ -45028,6 +45102,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -45052,6 +45128,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -45118,6 +45196,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -45142,6 +45222,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput
@@ -45342,6 +45424,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -45366,6 +45450,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -45557,6 +45643,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -45581,6 +45669,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput
@@ -46054,6 +46144,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -46078,6 +46170,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -46140,6 +46234,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -46164,6 +46260,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput
@@ -46500,6 +46598,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -46524,6 +46624,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -46645,6 +46747,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -46669,6 +46773,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput
@@ -46849,6 +46955,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -46873,6 +46981,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -47021,6 +47131,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -47045,6 +47157,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput
@@ -47140,6 +47254,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -47164,6 +47280,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -47204,6 +47322,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -47228,6 +47348,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput
@@ -47348,6 +47470,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -47372,6 +47496,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -47412,6 +47538,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -47436,6 +47564,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput
@@ -47856,6 +47986,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -47880,6 +48012,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -47975,6 +48109,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -47999,6 +48135,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput
@@ -48149,6 +48287,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -48173,6 +48313,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -48284,6 +48426,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -48308,6 +48452,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput
@@ -48363,6 +48509,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerCreateNestedOneWithoutUserInput
@@ -48387,6 +48535,8 @@ export namespace Prisma {
     avatar?: string | null
     role?: $Enums.ROLE
     status?: $Enums.USER_STATUS
+    emailVerified?: boolean
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     seller?: SellerUncheckedCreateNestedOneWithoutUserInput
@@ -48464,6 +48614,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUpdateOneWithoutUserNestedInput
@@ -48488,6 +48640,8 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumROLEFieldUpdateOperationsInput | $Enums.ROLE
     status?: EnumUSER_STATUSFieldUpdateOperationsInput | $Enums.USER_STATUS
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     seller?: SellerUncheckedUpdateOneWithoutUserNestedInput

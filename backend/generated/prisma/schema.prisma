@@ -34,6 +34,8 @@ model User {
   avatar            String?
   role              ROLE                 @default(CUSTOMER)
   status            USER_STATUS          @default(ACTIVE)
+  emailVerified     Boolean              @default(false)
+  deletedAt         DateTime?
   createdAt         DateTime             @default(now())
   updatedAt         DateTime             @updatedAt
   seller            Seller?

@@ -1,16 +1,18 @@
-# React + Vite
+# Nexa Market frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React and Vite storefront for the Nexa Market multi-vendor marketplace.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Start the backend in `../backend` with `npm run dev` (default API: `http://localhost:5000`).
+2. Install frontend dependencies with `npm install`.
+3. Copy `.env.example` to `.env` only if you need to change the API URL. The default is `http://localhost:5000/api`.
+4. Run `npm run dev` from `frontend` (default storefront: `http://localhost:5173`). Keep both servers running while using the app.
 
-## React Compiler
+Build with `npm run build`; check code style with `npm run lint`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Current API integration
 
-## Expanding the ESLint configuration
+The frontend uses the configured API for public category and product discovery, account sign in and registration, delivery addresses, cart, wishlist, order history, checkout, seller applications, and eSewa/Khalti payment initiation. Authenticated API calls include credentials for the backend's HTTP-only session cookie. The backend remains responsible for authorization and final pricing/stock checks.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The current backend does not expose a storefront announcement or delivery-location preference endpoint. The header therefore labels Kathmandu as a display default and checkout calculates the shipping amount from the backend cart response. A database with no approved products or active categories displays an empty state.

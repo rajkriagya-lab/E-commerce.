@@ -6,6 +6,7 @@ import { calculateShippingFee } from "../services/shipping.service.js";
 const orderInclude = {
   items: true,
   payment: true,
+  returnRequest: true,
   sellerOrders: {
     include: {
       seller: { select: { id: true, storeName: true, storeSlug: true } },

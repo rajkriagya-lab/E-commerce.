@@ -16,6 +16,7 @@ router.post("/", protect, authorized("CUSTOMER", "SELLER"), createOrder);
 router.get("/", protect, authorized("ADMIN"), getAllOrders);
 router.get("/my", protect, authorized("CUSTOMER", "SELLER"), getMyOrders);
 router.get("/:id", protect, getOrderById);
+router.post("/:id/return", protect, authorized("CUSTOMER", "SELLER"), requestReturn);
 router.patch(
   "/:id/cancel",
   protect,

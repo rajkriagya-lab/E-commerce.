@@ -17,7 +17,7 @@ export const initiateProviderPayment = async (payment, order) => {
     const message = signedFieldNames.split(",").map((key) => `${key}=${fields[key]}`).join(",");
     const signature = createHmac("sha256", secret).update(message).digest("base64");
     await prisma.payment.update({ where: { id: payment.id }, data: { providerReference: order.id } });
-    return { provider: "ESEWA", url: `${esewaOrigin}/api/epay/main/v2/form`, fields: { ...fields, signed_field_names: signedFieldNames, signature, success_url: `${backendOrigin}/api/payments/callback?orderId=${encodeURIComponent(order.id)}`, failure_url: `${safeOrigin}/payment/failure?orderId=${encodeURIComponent(order.id)}` } };
+    return { provider: "ESEWA", url: `${esewaOrigin}/api/epay/main/v2/form`, fields: { ...fields, signed_field_names: signedFieldNames, signature, success_url: `${backendOrigin}/api/payments/callback?orderId=${encodeURIComponent(order.id)}`, failure_url: `${safeOrigin}/orders/${encodeURIComponent(order.id)}?payment=failed` } };
   }
   if (payment.provider === "KHALTI") {
     const secret = process.env.KHALTI_SECRET_KEY;
