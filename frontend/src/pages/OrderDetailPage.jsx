@@ -98,6 +98,7 @@ export default function OrderDetailPage() {
           </p>
           <p>{data.shippingDistrict || data.shippingProvince}</p>
           <p>{data.shippingPhone}</p>
+          {data.sellerOrders?.length > 0 && <div className="seller-tracking-list">{data.sellerOrders.map((sellerOrder) => <article key={sellerOrder.id}><strong>{sellerOrder.seller?.storeName || "Marketplace seller"} · {sellerOrder.status}</strong><p>{sellerOrder.shippingCarrier || "Carrier pending"}{sellerOrder.trackingNumber ? ` · ${sellerOrder.trackingNumber}` : " · Tracking pending"}</p></article>)}</div>}
           <hr />
           <h2>Payment</h2>
           {data.returnRequest ? <p className="muted">Return request: {data.returnRequest.status}</p> : data.status === "DELIVERED" ? <button className="button button-outline" disabled={returnOrder.isPending} onClick={() => { const reason = window.prompt("Why would you like to return this order?"); if (reason?.trim()) returnOrder.mutate(reason.trim()); }}>{returnOrder.isPending ? "Submitting…" : "Request a return"}</button> : null}

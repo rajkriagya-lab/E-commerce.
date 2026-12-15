@@ -48,12 +48,14 @@ export default function CheckoutPage() {
       return;
     }
     setBusy(true);
+    let orderId;
     try {
       const { data } = await api.post("/orders", {
         addressId,
         paymentMethod: method,
         ...(coupon ? { couponCode: coupon.code } : {}),
       });
+      orderId = data.order.id;
       if (method !== "COD") {
         const initiated = await api.post(
           `/payments/orders/${data.order.id}/initiate`,
@@ -82,9 +84,15 @@ export default function CheckoutPage() {
       }
       await client.invalidateQueries({ queryKey: ["cart"] });
       toast.success(data.message || "Order placed");
-      navigate("/orders");
+      navigate(`/orders/success?orderId=${encodeURIComponent(orderId)}`);
     } catch (error) {
-      toast.error(getApiError(error));
+      if (orderId && method !== "COD") {
+        await client.invalidateQueries({ queryKey: ["cart"] });
+        toast.error("Your order was created, but payment did not start. Check the order and retry payment.");
+        navigate(`/orders/success?orderId=${encodeURIComponent(orderId)}&payment=pending`);
+      } else {
+        toast.error(getApiError(error));
+      }
     } finally {
       setBusy(false);
     }

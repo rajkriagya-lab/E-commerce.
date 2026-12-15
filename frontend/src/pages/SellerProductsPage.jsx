@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Check, Plus, Trash2 } from "lucide-react";
@@ -82,6 +83,7 @@ export default function SellerProductsPage() {
           <Plus size={16} />
           {formOpen ? "Close form" : "Add product"}
         </button>
+        <Link className="text-button" to="/seller/products/new">Open full product form</Link>
       </div>
       {formOpen && (
         <form
@@ -183,6 +185,7 @@ export default function SellerProductsPage() {
                             <Check size={14} /> Submit
                           </button>
                         )}
+                        <Link className="mini-button" to={`/seller/products/${product.id}/edit`}>Edit</Link>
                         <button
                           className="mini-icon"
                           onClick={() => {

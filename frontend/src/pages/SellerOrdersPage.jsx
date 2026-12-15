@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import api, { getApiError } from "../lib/api";
 import { ErrorState, LoadingState } from "../components/common/States";
@@ -19,8 +20,8 @@ export default function SellerOrdersPage() {
     retry: false,
   });
   const update = useMutation({
-    mutationFn: ({ id, status }) =>
-      api.patch(`/sellers/orders/${id}/status`, { status }),
+    mutationFn: ({ id, ...values }) =>
+      api.patch(`/sellers/orders/${id}/status`, values),
     onSuccess: ({ data }) => {
       toast.success(data.message || "Order updated");
       client.invalidateQueries({ queryKey: ["seller-orders"] });
@@ -71,7 +72,7 @@ export default function SellerOrdersPage() {
                   const options = nextStatus[order.status] || [];
                   return (
                     <tr key={order.id}>
-                      <td>{order.order?.id?.slice(0, 8).toUpperCase()}</td>
+                      <td><Link to={`/seller/orders/${order.id}`}>{order.order?.id?.slice(0, 8).toUpperCase()}</Link></td>
                       <td>
                         {order.order?.shippingName ||
                           order.order?.user?.name ||
@@ -93,10 +94,18 @@ export default function SellerOrdersPage() {
                             className="status-select"
                             value=""
                             onChange={(event) =>
-                              update.mutate({
-                                id: order.id,
-                                status: event.target.value,
-                              })
+                              (() => {
+                                const status = event.target.value;
+                                if (status === "CANCELLED" && !window.confirm("Cancel this seller order? Stock will be returned.")) return;
+                                const values = { id: order.id, status };
+                                if (status === "SHIPPED") {
+                                  const shippingCarrier = window.prompt("Shipping carrier name (optional):") || "";
+                                  const trackingNumber = window.prompt("Tracking number (optional):") || "";
+                                  values.shippingCarrier = shippingCarrier;
+                                  values.trackingNumber = trackingNumber;
+                                }
+                                update.mutate(values);
+                              })()
                             }
                           >
                             <option value="" disabled>

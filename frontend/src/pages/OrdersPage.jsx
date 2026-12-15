@@ -52,7 +52,7 @@ export default function OrdersPage() {
               <div className="order-item-list">
                 {(order.items || []).slice(0, 3).map((item) => (
                   <span key={item.id}>
-                    {item.name} × {item.quantity}
+                    {item.productName || item.name} × {item.quantity}
                   </span>
                 ))}
               </div>

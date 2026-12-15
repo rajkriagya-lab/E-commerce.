@@ -164,8 +164,8 @@ export const paymentProviderCallback = async (req, res) => {
         .json({ success: false, message: "Order ID is required." });
     const result = await verifyOrderPayment(orderId, pidx || transaction_uuid);
     if (result.error)
-      return res.redirect(303, `${(process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/$/, "")}/orders/${encodeURIComponent(orderId)}?payment=pending`);
-    return res.redirect(303, `${(process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/$/, "")}/orders/${encodeURIComponent(orderId)}?payment=verified`);
+      return res.redirect(303, `${(process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/$/, "")}/orders/success?orderId=${encodeURIComponent(orderId)}&payment=pending`);
+    return res.redirect(303, `${(process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/$/, "")}/orders/success?orderId=${encodeURIComponent(orderId)}&payment=verified`);
   } catch (error) {
     console.error("Payment provider callback failed:", error);
     return res

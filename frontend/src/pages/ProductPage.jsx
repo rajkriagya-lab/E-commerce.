@@ -13,6 +13,7 @@ export default function ProductPage() {
   const client = useQueryClient();
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
+  const [reviewBusy, setReviewBusy] = useState(false);
   const productQuery = useQuery({
     queryKey: ["product", slug],
     queryFn: async () => {
@@ -26,6 +27,7 @@ export default function ProductPage() {
     queryFn: async () => (await api.get(`/reviews/product/${product.id}`)).data,
     enabled: Boolean(product?.id),
   });
+  const session = useQuery({ queryKey: ["session"], queryFn: async () => (await api.get("/auth/me")).data.user, retry: false });
   if (productQuery.isPending)
     return (
       <main className="store-container product-page">
@@ -64,6 +66,21 @@ export default function ProductPage() {
       toast.success("Saved to your wishlist");
     } catch (error) {
       toast.error(getApiError(error));
+    }
+  };
+  const submitReview = async (event) => {
+    event.preventDefault();
+    const formElement = event.currentTarget;
+    setReviewBusy(true);
+    const form = new FormData(formElement);
+    try {
+      const { data } = await api.post("/reviews", { productId: product.id, rating: Number(form.get("rating")), title: form.get("title"), comment: form.get("comment") });
+      toast.success(data.message || "Review submitted for moderation");
+      formElement.reset();
+    } catch (error) {
+      toast.error(getApiError(error));
+    } finally {
+      setReviewBusy(false);
     }
   };
   return (
@@ -178,6 +195,7 @@ export default function ProductPage() {
       </div>
       <section className="reviews-section">
         <h2>Customer reviews</h2>
+        {!session.isError && session.data && <form className="review-form chart-panel" onSubmit={submitReview}><h3>Write a review</h3><p className="muted">Reviews are available after a delivered purchase and are checked before publication.</p><label>Rating<select name="rating" defaultValue="5"><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Okay</option><option value="2">2 — Poor</option><option value="1">1 — Bad</option></select></label><label>Title<input name="title" maxLength="160" /></label><label>Your review<textarea name="comment" rows="4" maxLength="5000" /></label><button className="button button-outline" disabled={reviewBusy}>{reviewBusy ? "Submitting…" : "Submit review"}</button></form>}
         {reviewQuery.isError ? (
           <p className="muted">Reviews could not be loaded.</p>
         ) : reviewQuery.isPending ? (

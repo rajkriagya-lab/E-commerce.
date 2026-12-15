@@ -22,6 +22,15 @@ export default function Footer() {
           <Link to="/account">My account</Link>
           <Link to="/orders">My orders</Link>
           <Link to="/seller/register">Become a seller</Link>
+          <Link to="/notifications">Notifications</Link>
+        </div>
+        <div>
+          <h3>ABOUT NEXA</h3>
+          <Link to="/about">About</Link>
+          <Link to="/contact">Contact</Link>
+          <Link to="/faq">FAQ</Link>
+          <Link to="/privacy-policy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
         </div>
       </div>
       <div className="store-container footer-bottom">
