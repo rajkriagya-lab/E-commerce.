@@ -4,7 +4,8 @@ import prisma from "../db.js";
 const safeOrigin = process.env.FRONTEND_URL || "http://localhost:5173";
 const esewaOrigin = process.env.ESEWA_ENV === "production" ? "https://esewa.com.np" : "https://rc-epay.esewa.com.np";
 const khaltiOrigin = process.env.KHALTI_ENV === "production" ? "https://khalti.com" : "https://dev.khalti.com";
-const backendOrigin = (process.env.BACKEND_URL || "http://localhost:5000").endsWith("/") ? (process.env.BACKEND_URL || "http://localhost:5000").slice(0, -1) : (process.env.BACKEND_URL || "http://localhost:5000");
+const backendUrl = process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 5001}`;
+const backendOrigin = backendUrl.endsWith("/") ? backendUrl.slice(0, -1) : backendUrl;
 const amountPaisa = (value) => Math.round(Number(value) * 100);
 
 export const initiateProviderPayment = async (payment, order) => {

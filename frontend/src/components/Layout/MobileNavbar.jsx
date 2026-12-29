@@ -17,16 +17,17 @@ export default function MobileNavbar() {
     staleTime: 300_000,
     retry: false,
   });
+  const canUseCart = ["CUSTOMER", "SELLER"].includes(session.data?.role);
   const cart = useQuery({
     queryKey: ["cart"],
     queryFn: async () => (await api.get("/cart")).data.cart,
-    enabled: session.isSuccess,
+    enabled: session.isSuccess && canUseCart,
     staleTime: 30_000,
   });
   const wishlist = useQuery({
     queryKey: ["wishlist"],
     queryFn: async () => (await api.get("/wishlist")).data.wishlist,
-    enabled: session.isSuccess,
+    enabled: session.isSuccess && canUseCart,
     staleTime: 30_000,
   });
   return (

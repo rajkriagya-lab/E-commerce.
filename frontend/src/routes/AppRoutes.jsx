@@ -23,6 +23,7 @@ const ResetPasswordPage = lazy(() => import("../pages/auth/ResetPassword"));
 const VerifyEmailPage = lazy(() => import("../pages/auth/VerifyEmail"));
 const ProfilePage = lazy(() => import("../pages/customer/Profile"));
 const AddressesPage = lazy(() => import("../pages/customer/Addresses"));
+const SecurityPage = lazy(() => import("../pages/customer/Security"));
 const NotificationsPage = lazy(() => import("../pages/customer/Notifications"));
 const AboutPage = lazy(() => import("../pages/customer/About"));
 const ContactPage = lazy(() => import("../pages/customer/Contact"));
@@ -95,13 +96,16 @@ export default function AppRoutes() {
           <Route path="/products/:slug" element={<ProductPage />} />
           <Route element={<ProtectedRoute />}>
             <Route path="/account" element={<ProfilePage />} />
-            <Route path="/account/addresses" element={<AddressesPage />} />
+            <Route path="/account/security" element={<SecurityPage />} />
             <Route path="/notifications" element={<NotificationsPage />} />
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/orders/:id" element={<OrderDetailPage />} />
             <Route path="/track-order/:id" element={<TrackOrderPage />} />
-            <Route path="/cart" element={<CartPage />} />
-            <Route path="/wishlist" element={<WishlistPage />} />
+            <Route element={<RoleRoute roles={["CUSTOMER", "SELLER"]} />}>
+              <Route path="/account/addresses" element={<AddressesPage />} />
+              <Route path="/cart" element={<CartPage />} />
+              <Route path="/wishlist" element={<WishlistPage />} />
+            </Route>
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route element={<RoleRoute roles={["CUSTOMER"]} />}>
               <Route path="/seller/register" element={<SellerRegisterPage />} />

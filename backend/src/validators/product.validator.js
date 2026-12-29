@@ -1,0 +1,2 @@
+import { z } from "zod";
+export const productSchema = z.object({ name: z.string().trim().min(2).max(160), categoryId: z.string().min(1), price: z.coerce.number().positive(), stock: z.coerce.number().int().min(0), brand: z.string().trim().max(120).optional(), description: z.string().max(10000).optional(), images: z.array(z.object({ url: z.string().url(), position: z.number().int().min(0).optional(), publicId: z.string().optional() })).max(12).optional() });

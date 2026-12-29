@@ -1,0 +1,35 @@
+import { Router } from "express";
+import authRoutes from "../../routes/auth.Routes.js";
+import productRoutes from "../../routes/product.Routes.js";
+import categoryRoutes from "../../routes/category.routes.js";
+import userRoutes from "../../routes/user.routes.js";
+import addressRoutes from "../../routes/address.routes.js";
+import cartRoutes from "../../routes/cart.routes.js";
+import wishlistRoutes from "../../routes/wishlist.routes.js";
+import orderRoutes from "../../routes/order.routes.js";
+import paymentRoutes from "../../routes/payment.routes.js";
+import reviewRoutes from "../../routes/review.routes.js";
+import couponRoutes from "../../routes/coupon.routes.js";
+import notificationRoutes from "../../routes/notification.routes.js";
+import uploadRoutes from "../../routes/upload.routes.js";
+import sellerRoutes from "../../routes/seller.routes.js";
+import adminRoutes from "../../routes/admin.routes.js";
+
+const router = Router();
+router.use("/auth", authRoutes);
+router.use("/products", productRoutes);
+router.use("/categories", categoryRoutes);
+router.use("/users", userRoutes);
+router.use("/address", addressRoutes);
+router.use("/cart", cartRoutes);
+router.use("/wishlist", wishlistRoutes);
+router.use("/orders", orderRoutes);
+router.use("/payments", paymentRoutes);
+router.use("/reviews", reviewRoutes);
+router.use("/coupons", couponRoutes);
+router.use("/notifications", notificationRoutes);
+router.use("/uploads", uploadRoutes);
+router.use("/sellers", sellerRoutes);
+router.use("/admin", adminRoutes);
+
+export default router;

@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -7,6 +7,7 @@ import { LoadingState } from "../components/common/States";
 
 export default function SellerRegisterPage() {
   const navigate = useNavigate();
+  const client = useQueryClient();
   const session = useQuery({
     queryKey: ["session"],
     queryFn: async () => (await api.get("/auth/me")).data.user,
@@ -15,7 +16,8 @@ export default function SellerRegisterPage() {
   const { register, handleSubmit } = useForm();
   const application = useMutation({
     mutationFn: (values) => api.post("/sellers/register", values),
-    onSuccess: ({ data }) => {
+    onSuccess: async ({ data }) => {
+      await client.invalidateQueries({ queryKey: ["session"] });
       toast.success(data.message);
       navigate("/account");
     },

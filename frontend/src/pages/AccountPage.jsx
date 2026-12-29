@@ -16,7 +16,7 @@ export default function AccountPage() {
   const addresses = useQuery({
     queryKey: ["addresses"],
     queryFn: async () => (await api.get("/address")).data.addresses || [],
-    enabled: user.isSuccess,
+    enabled: user.isSuccess && ["CUSTOMER", "SELLER"].includes(user.data?.role),
   });
   const { register, handleSubmit, reset } = useForm({
     defaultValues: { country: "Nepal" },
@@ -84,6 +84,11 @@ export default function AccountPage() {
         </button>
       </div>
       <div className="account-shortcuts">
+        <Link to="/account/security"><strong>Account security</strong><span>Change your password</span></Link>
+        {user.data.role === "ADMIN" && <Link to="/admin/dashboard"><strong>Admin dashboard</strong><span>Manage the marketplace</span></Link>}
+        {user.data.role === "SELLER" && <Link to="/seller/dashboard"><strong>Seller dashboard</strong><span>Manage your store</span></Link>}
+        {["CUSTOMER", "SELLER"].includes(user.data.role) && <>
+        <Link to="/account/addresses"><strong>Delivery addresses</strong><span>Manage saved delivery locations</span></Link>
         <Link to="/orders">
           <strong>My orders</strong>
           <span>Track purchases from Nexa sellers</span>
@@ -92,10 +97,11 @@ export default function AccountPage() {
           <strong>Wishlist</strong>
           <span>Products saved for later</span>
         </Link>
-        <Link to="/seller/register">
+        {user.data.role === "CUSTOMER" && <Link to="/seller/register">
           <strong>Become a seller</strong>
           <span>Apply to sell on Nexa Market</span>
-        </Link>
+        </Link>}
+        </>}
       </div>
       <section className="address-book account-profile">
         <h2>Profile information</h2>
@@ -139,7 +145,7 @@ export default function AccountPage() {
           </button>
         </form>
       </section>
-      <section className="address-book">
+      {["CUSTOMER", "SELLER"].includes(user.data.role) && <section className="address-book">
         <h2>Delivery addresses</h2>
         {addresses.isPending ? (
           <ListSkeleton rows={2} />
@@ -212,7 +218,7 @@ export default function AccountPage() {
             {addAddress.isPending ? "Saving…" : "Save address"}
           </button>
         </form>
-      </section>
+      </section>}
     </main>
   );
 }

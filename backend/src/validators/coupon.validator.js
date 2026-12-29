@@ -1,0 +1,2 @@
+import { z } from "zod";
+export const couponSchema = z.object({ code: z.string().trim().min(2).max(80), discountType: z.enum(["PERCENTAGE", "FIXED"]), discountValue: z.coerce.number().positive(), minOrderAmount: z.coerce.number().min(0).optional(), maxDiscount: z.coerce.number().positive().nullable().optional(), usageLimit: z.coerce.number().int().positive().nullable().optional(), expiresAt: z.coerce.date().nullable().optional() });

@@ -1,0 +1,2 @@
+export { default } from '../../routes/upload.routes.js';
+

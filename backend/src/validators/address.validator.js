@@ -1,0 +1,2 @@
+import { z } from "zod";
+export const addressSchema = z.object({ fullName: z.string().trim().min(2).max(120), phone: z.string().trim().min(7).max(30), street: z.string().trim().min(3).max(240), city: z.string().trim().min(2).max(100), state: z.string().trim().max(100).optional(), postalCode: z.string().trim().max(20).optional(), country: z.string().trim().min(2).max(100).default("Nepal"), isDefault: z.boolean().optional() });
